@@ -48,4 +48,4 @@ You can change the mode of any switch later with its **Configure** button.
   use **Short + hold**.
 - `raw_press` and `raw_release` are on the `A0 raw` entities, disabled by default.
 
-Examples: [Button modes](button-modes.md#examples).
+Examples: [Examples](examples.md).

@@ -37,7 +37,7 @@ More details: [Adding a switch](docs/adding-a-switch.md).
 | **Short + hold** | `short_press`, `hold_press`, `hold_release` | Dimming while the button is held |
 
 You can change the mode later with the **Configure** button of the switch.
-More details and examples: [Button modes](docs/button-modes.md).
+More details: [Button modes](docs/button-modes.md). Automations: [Examples](docs/examples.md).
 
 ## A first automation
 
@@ -74,6 +74,7 @@ See [Legacy mode](docs/legacy.md).
 
 - [Adding a switch](docs/adding-a-switch.md)
 - [Button modes](docs/button-modes.md)
+- [Examples](docs/examples.md)
 - [Lost telegrams](docs/lost-telegrams.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Factory reset](docs/factory-reset.md)
