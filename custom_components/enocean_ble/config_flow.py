@@ -26,6 +26,7 @@ from .const import (
     DOMAIN,
     ENOCEAN_MAC_PREFIX,
     ENOCEAN_MANUFACTURER_ID,
+    EXAMPLES_PLACEHOLDERS,
     MODE_LEGACY,
     MODE_SIMPLE,
     STATUS_BIT_ENERGY_BOW,
@@ -328,7 +329,7 @@ class EnOceanBleConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 data_schema=vol.Schema(  # type: ignore[arg-type,unused-ignore]
                     {vol.Required(CONF_BUTTON_MODE, default=MODE_SIMPLE): button_mode_selector(BUTTON_MODES)}
                 ),
-                description_placeholders=self._name_placeholders(),
+                description_placeholders={**self._name_placeholders(), **EXAMPLES_PLACEHOLDERS},
             )
         mode = user_input.get(CONF_BUTTON_MODE)
         if mode not in BUTTON_MODES:
@@ -999,6 +1000,7 @@ class EnOceanBleOptionsFlow(config_entries.OptionsFlow):
             data_schema=vol.Schema(  # type: ignore[arg-type,unused-ignore]
                 {vol.Required(CONF_BUTTON_MODE, default=current): button_mode_selector(modes)}
             ),
+            description_placeholders=EXAMPLES_PLACEHOLDERS,
         )
 
 

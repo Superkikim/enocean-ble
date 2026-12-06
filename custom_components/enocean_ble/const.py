@@ -105,3 +105,12 @@ BUTTON_ENTITY_DESCRIPTIONS = {
     "B0": "B0",
     "B1": "B1",
 }
+
+# Links to the examples of each button mode, shown in the dialogs. Translations hold the link
+# text and the placeholders: hassfest does not allow URLs in translations.
+EXAMPLES_URL = "https://github.com/Superkikim/enocean-ble/blob/main/docs/examples.md"
+EXAMPLES_PLACEHOLDERS = {
+    "url_simple": f"{EXAMPLES_URL}#example-simple",
+    "url_short_long": f"{EXAMPLES_URL}#example-short-and-long",
+    "url_short_hold": f"{EXAMPLES_URL}#example-short-and-hold",
+}

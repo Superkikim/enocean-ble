@@ -16,6 +16,7 @@ from custom_components.enocean_ble.config_flow import EnOceanBleOptionsFlow
 from custom_components.enocean_ble.const import (
     CONF_BUTTON_MODE,
     DOMAIN,
+    EXAMPLES_PLACEHOLDERS,
     GESTURE_THRESHOLD_SECONDS,
     MODE_EVENT_TYPES,
     RAW_EVENT_TYPES,
@@ -343,7 +344,11 @@ async def test_repair_sets_the_chosen_mode() -> None:
         result = await flow.async_step_init({"entry_id": "entry"})
     assert result["type"] == FlowResultType.FORM
     assert result["step_id"] == "confirm"
-    assert result["description_placeholders"] == {"name": "Sud Top", "usage": users[0]}
+    assert result["description_placeholders"] == {
+        "name": "Sud Top",
+        "usage": users[0],
+        **EXAMPLES_PLACEHOLDERS,
+    }
     selector = next(iter(_schema_fields(result).values()))
     assert selector.config["options"] == ["simple", "short_long", "short_hold", "legacy"]
     assert selector.config["translation_key"] == "button_mode_repair"

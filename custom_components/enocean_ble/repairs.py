@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     # Type only: not exported by every supported Home Assistant version.
     from homeassistant.components.repairs import RepairsFlowResult
 
-from .const import BUTTON_MODES, CONF_BUTTON_MODE, MODE_LEGACY
+from .const import BUTTON_MODES, CONF_BUTTON_MODE, EXAMPLES_PLACEHOLDERS, MODE_LEGACY
 from .mode_selector import button_mode_selector
 from .usage import find_switch_users
 
@@ -51,7 +51,11 @@ class LegacyButtonModeRepairFlow(RepairsFlow):
                         )
                     }
                 ),
-                description_placeholders={"name": entry.title, "usage": "\n".join(users)},
+                description_placeholders={
+                    "name": entry.title,
+                    "usage": "\n".join(users),
+                    **EXAMPLES_PLACEHOLDERS,
+                },
             )
         # The options change reloads the switch in its new mode (update listener).
         self.hass.config_entries.async_update_entry(

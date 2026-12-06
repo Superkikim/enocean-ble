@@ -19,6 +19,7 @@ from custom_components.enocean_ble.const import (
     CONF_SECURITY_KEY,
     DOMAIN,
     ENOCEAN_MANUFACTURER_ID,
+    EXAMPLES_PLACEHOLDERS,
 )
 from custom_components.enocean_ble.qr_scan import _waiting_flow_mac, async_scan_url, device_payloads
 
@@ -92,7 +93,7 @@ async def test_button_mode_form_defaults_to_simple(hass: Any) -> None:
     with patch.object(config_flow_module, "async_discovered_service_info", return_value=[_service_info()]):
         result = await flow.async_step_qr_text({"qr_code": QR})
     assert result["step_id"] == "button_mode"
-    assert result["description_placeholders"] == {"name": MAC, "mac": MAC}
+    assert result["description_placeholders"] == {"name": MAC, "mac": MAC, **EXAMPLES_PLACEHOLDERS}
     # Reloading the form has no effect; an unknown value falls back on Simple.
     result = await flow.async_step_button_mode()
     assert result["step_id"] == "button_mode"

@@ -66,7 +66,6 @@ def test_entity_names_and_placeholders_are_translated(path: Path) -> None:
 
 # --- Links to the examples page ---------------------------------------------------------
 
-_EXAMPLES_URL = "https://github.com/Superkikim/enocean-ble/blob/main/docs/examples.md"
 _DIALOGS = (
     ("config", "step", "button_mode"),
     ("options", "step", "init"),
@@ -85,16 +84,26 @@ def _anchors(markdown: str) -> set[str]:
     return anchors
 
 
-@pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
-def test_dialogs_link_to_existing_examples(path: Path) -> None:
-    import re
+def test_example_links_point_to_existing_headings() -> None:
+    from custom_components.enocean_ble.const import EXAMPLES_PLACEHOLDERS, EXAMPLES_URL
 
-    anchors = _anchors((TRANSLATIONS.parent.parent.parent / "docs" / "examples.md").read_text(encoding="utf-8"))
-    data = json.loads(path.read_text(encoding="utf-8"))
+    page = (TRANSLATIONS.parent.parent.parent / "docs" / "examples.md").read_text(encoding="utf-8")
+    anchors = _anchors(page)
+    assert len(EXAMPLES_PLACEHOLDERS) == 3
+    for url in EXAMPLES_PLACEHOLDERS.values():
+        assert url.startswith(EXAMPLES_URL + "#")
+        assert url.split("#", 1)[1] in anchors, url
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
+def test_dialogs_use_link_placeholders_and_no_url(path: Path) -> None:
+    """Hassfest forbids URLs in translations: links go through description placeholders."""
+    raw = path.read_text(encoding="utf-8")
+    assert "http://" not in raw and "https://" not in raw
+    data = json.loads(raw)
     for dialog in _DIALOGS:
         node = data
         for key in dialog:
             node = node[key]
-        links = re.findall(re.escape(_EXAMPLES_URL) + r"#([a-z-]+)", node["description"])
-        assert len(links) == 3, (path.stem, dialog)
-        assert set(links) <= anchors, (path.stem, dialog, set(links) - anchors)
+        for name in ("url_simple", "url_short_long", "url_short_hold"):
+            assert f"({{{name}}})" in node["description"], (path.stem, dialog, name)
