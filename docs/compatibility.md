@@ -3,8 +3,12 @@
 ## In short
 
 - Any wall switch built around an EnOcean **PTM 215B** or **PTM 216B** module should work.
-- Tested by users: **Feller EDIZIOdue BLE** and **JUNG BLE LS 995 SWM**
-  ([#1](https://github.com/Superkikim/enocean-ble/issues/1)).
+- Tested by users on real devices:
+  - **Feller EDIZIOdue BLE**
+  - **JUNG BLE LS 995 SWM** ([#1](https://github.com/Superkikim/enocean-ble/issues/1))
+  - **JUNG BLELS990WW**, added with its QR code ([#4](https://github.com/Superkikim/enocean-ble/pull/4))
+  - **Busch-Jaeger 6716 UBT**, added with its QR code (#4)
+  - a **Gira** switch, added with the button sequence (#4)
 - Not every product labeled "EnOcean" is Bluetooth. This integration needs **BLE at 2.4 GHz**.
   Sub-GHz EnOcean products (868/902 MHz) and Zigbee Green Power (PTM 215Z/216Z) are out of scope.
 - Compatibility is not guaranteed if the NFC/BLE settings of the product were customized.
