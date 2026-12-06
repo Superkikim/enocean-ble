@@ -15,7 +15,9 @@
 
 ## Automations do not trigger
 
-- Prefer state triggers on `sensor.<device>_<button>_event` for UX simplicity.
+- In the Simple, Short + long and Short + hold modes, use the **Event received** trigger on the
+  button entities (A0, A1, B0, B1). The `sensor.<device>_<button>_event` sensors exist only in
+  Legacy mode (see the README, "Legacy mode").
 - Or use event triggers on `enocean_ble_button_event` for full payload filtering.
 - Verify current event payload with Developer Tools -> Events.
 
