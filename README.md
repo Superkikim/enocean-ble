@@ -269,7 +269,11 @@ is held, use Short + hold.
   2. **Use Home Assistant 2026.10 or later.** The integration then listens to every Bluetooth
      adapter and proxy: a telegram is only lost if all of them missed it. Before 2026.10, Home
      Assistant only delivers the telegrams of the receiver it selected for the switch.
-  3. **Add a Bluetooth proxy near the switch.** Passive proxies work.
+  3. **Add a Bluetooth proxy near the switch.** Passive proxies work. The switch is powered by
+     the press itself, so its signal is weak: the farther a receiver is, the more telegrams it
+     misses. Install **several** Bluetooth proxies in the house, so that every switch has at
+     least one close to it, with a clear line of sight. Your own body can block the signal when
+     you stand between the switch and the receiver, so a second receiver on another side helps.
 
 ## Migration / Factory Reset
 
