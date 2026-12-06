@@ -1,12 +1,15 @@
 # Documentation
 
-This folder contains technical documentation for `enocean_ble`.
+## For users
 
-## Contents
+- [Adding a switch](adding-a-switch.md): QR code or manual commissioning.
+- [Button modes](button-modes.md): Simple, Short + long, Short + hold, with examples.
+- [Lost telegrams](lost-telegrams.md): why a press or a release is missed, and how to fix it.
+- [Troubleshooting](troubleshooting.md): common problems.
+- [Factory reset](factory-reset.md): switches used in another system.
+- [Compatibility](compatibility.md): which switches work.
+- [Legacy mode](legacy.md): switches added before 2026.12.
 
-- `PROJECT.md`: project scope and limits.
-- `ARCHITECTURE.md`: runtime architecture and data path.
-- `CONFIG_FLOW.md`: current commissioning flow behavior.
-- `FLOW_TRACE_V3.md`: debug trace model and event taxonomy.
-- `TROUBLESHOOTING.md`: common issues and practical fixes.
-- `ROADMAP.md`: release and follow-up plan.
+## For developers
+
+- [Developer notes](dev/README.md)
