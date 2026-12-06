@@ -225,7 +225,7 @@ Switches added before version 2026.11 keep their old events (`press`, `release`,
 - The repair lists the **automations and scripts that use the switch**, to help you decide. They
   are found from their triggers, conditions, actions and targets, and from the text of their
   configuration (an entity written inside a template). Entity names built dynamically in a
-  template, or reached through a zone or label, cannot be detected. Legacy stays the default
+  template, or reached through an area or label, cannot be detected. Legacy stays the default
   even when nothing is found: you choose.
 - Choose Simple, Short + long or Short + hold to switch. You can change the mode of any switch
   later with its `Configure` button.
@@ -321,7 +321,7 @@ Important:
 
 ### Wall switches integrating EnOcean PTM 215B or PTM 216B
 
-**Twelve distinct switch models from ten manufacturers** are confirmed to integrate EnOcean's BLE energy-harvesting modules PTM 215B or PTM 216B. The PTM 215B (launched ~2018) is now marked "not recommended for new designs" and is being superseded by the PTM 216B (announced January 2024), which offers doubled radio transmission power via the newer ECO 260 harvester. Both modules share the same 40×40×11.2 mm form factor, enabling drop-in replacement. Most major European switch brands (Gira, Jung, Berker, Merten) do **not** manufacture their own PTM 215B/216B switch products — they only supply compatible decorative frames for EnOcean's own Easyfit switches.
+**Twelve distinct switch models from ten manufacturers** are confirmed to integrate EnOcean's BLE energy-harvesting modules PTM 215B or PTM 216B. The PTM 215B (launched ~2018) is now marked "not recommended for new designs" and is being superseded by the PTM 216B (announced January 2024), which offers doubled radio transmission power via the newer ECO 260 harvester. Both modules share the same 40×40×11.2 mm form factor, enabling drop-in replacement. Most major European switch brands (Gira, Berker, Merten) do **not** manufacture their own PTM 215B/216B switch products — they only supply compatible decorative frames for EnOcean's own Easyfit switches. Jung is the exception: its BLE LS 995 SWM is a tested PTM 21xB switch.
 
 #### Confirmed products with explicit module identification
 
@@ -358,7 +358,7 @@ These switches use BLE 2.4 GHz energy harvesting with NFC and AES-128 — techno
 
 The relatively short list reflects a critical distinction many buyers overlook. **The PTM 215B and PTM 216B are the BLE (Bluetooth Low Energy, 2.4 GHz) variants** of EnOcean's pushbutton transmitter module family. The vast majority of EnOcean-branded wall switches on the market — from well-known brands like Theben, NodOn, Peha, and Thermokon — use the **sub-1 GHz PTM 210 or PTM 215** (868/902 MHz EnOcean radio protocol) or the **PTM 215Z/216Z** (Zigbee Green Power). These are entirely different radio standards despite sharing the same physical form factor. Several "Friends of Hue" switches (from Senic, Gira, Jung, Berker) use PTM 215Z/215ZE for Zigbee Green Power, not BLE.
 
-Major European switch brands like **Gira, Jung, Berker/Hager, and Merten/Schneider Electric** do not manufacture their own PTM 215B/216B switch inserts. Instead, their 55 mm decorative frames are compatible with EnOcean's own Easyfit EWSSB/EWSDB products. Similarly, brands like **Siemens, Legrand, Eaton, and WAGO** were searched extensively and have no confirmed PTM 215B/216B products. No Japanese, Korean, or Taiwanese manufacturers were found producing PTM 215B/216B switches.
+Major European switch brands like **Gira, Berker/Hager, and Merten/Schneider Electric** do not manufacture their own PTM 215B/216B switch inserts (Jung does: the BLE LS 995 SWM). Instead, their 55 mm decorative frames are compatible with EnOcean's own Easyfit EWSSB/EWSDB products. Similarly, brands like **Siemens, Legrand, Eaton, and WAGO** were searched extensively and have no confirmed PTM 215B/216B products. No Japanese, Korean, or Taiwanese manufacturers were found producing PTM 215B/216B switches.
 
 #### The PTM 215B to PTM 216B transition is underway
 
