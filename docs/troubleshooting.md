@@ -1,31 +1,43 @@
 # Troubleshooting
 
-## Device is discovered but commissioning does not complete
+## The switch does not appear
 
-- Keep the switch close to the HA Bluetooth receiver for commissioning.
-- Follow the exact button sequence shown in the progress step.
-- Wait for the confirm screen, press another button (not button 1), then submit.
-- If timeout repeats, retry.
-- If repeated failures persist, review reset guidance in `README.md` (factory reset disclaimer).
+Press any button on the switch. It then shows up as a discovered device in
+Settings → Devices & Services. Check that a Bluetooth adapter or proxy is in range.
 
-## Device gets recreated immediately after deletion
+## The switch is discovered but cannot be added
 
-- This usually means the switch is still sending commissioning telegrams (`len=26`).
-- Exit commissioning mode on the physical switch before deleting/re-adding.
+- **Manual commissioning**: keep the switch close to the Bluetooth receiver. Follow the exact
+  button sequence. When the confirmation screen appears, press **another** button (not
+  button 1), then click Submit. If it times out, try again.
+- **QR code**: read the message shown. The most common one is a key that no longer matches: the
+  switch was set up by another system. See [Factory reset](factory-reset.md).
+- Commissioning never starts: the radio commissioning may be disabled by an OEM setting. Use the
+  QR code, or do a [factory reset](factory-reset.md).
 
-## Automations do not trigger
+## The switch comes back right after I delete it
 
-- In the Simple, Short + long and Short + hold modes, use the **Event received** trigger on the
-  button entities (A0, A1, B0, B1). The `sensor.<device>_<button>_event` sensors exist only in
-  Legacy mode (see the README, "Legacy mode").
-- Or use event triggers on `enocean_ble_button_event` for full payload filtering.
-- Verify current event payload with Developer Tools -> Events.
+It is probably still in commissioning mode and keeps sending commissioning telegrams. Press
+another button of the switch to leave commissioning mode, then delete and add it again.
 
-## Missing logs
+## My automation does not run
 
-- Enable debug for `custom_components.enocean_ble`.
-- Check container logs for `FLOW_TRACE_V3` and runtime parser lines.
+- In Simple, Short + long and Short + hold modes, use the **Event received** trigger on the button
+  entities (`A0`, `A1`, `B0`, `B1`).
+- The `sensor.<device>_<button>_event` sensors exist only in [Legacy mode](legacy.md).
+- Look at the real events in Developer Tools → Events, with `enocean_ble_button_event`.
 
-## About occasional missed actions
+## A press is missed, or a hold never stops
 
-BLE on 2.4 GHz can drop packets in real environments. This is expected behavior and can happen on any passive BLE button setup.
+See [Lost telegrams](lost-telegrams.md).
+
+## I see names in French, but my user is in English
+
+The names of the raw and diagnostic entities follow the language of the Home Assistant **server**
+(Settings → System → General), not the language of your user profile. Dialogs follow your user
+profile.
+
+## Debug logs
+
+Enable debug for `custom_components.enocean_ble` and look for `FLOW_TRACE_V3` and the runtime
+parser lines.
