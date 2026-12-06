@@ -213,9 +213,9 @@ actions:
 Before Home Assistant 2026.7, trigger on the state of the event entity and check its
 `event_type` attribute in a condition.
 
-## Legacy mode (switches added before 2026.11)
+## Legacy mode (switches added before 2026.12)
 
-Switches added before version 2026.11 keep their old events (`press`, `release`,
+Switches added before version 2026.12 keep their old events (`press`, `release`,
 `single_press`, `long_press`, `long_release`, `orphan_release`, `release_timeout`) and their
 `A0 event` … `B1 event` sensors, so existing automations keep working. A repair in
 `Settings` → `Repairs` asks you to choose a mode for each of these switches:

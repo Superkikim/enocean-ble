@@ -76,7 +76,7 @@ The scan page design is adapted from hass-pronote (delphiki/hass-pronote#229, MI
 
 - Options flow (`Configure`): `init` form to change `button_mode`. `legacy` is listed only while
   the switch still uses it. The entry update listener reloads the switch when the mode changes.
-- Entries created before 2026.11 have no `button_mode`: they run in `legacy` mode (the old events
+- Entries created before 2026.12 have no `button_mode`: they run in `legacy` mode (the old events
   and the `A0 event` sensors) and get a fixable repair issue `legacy_button_mode_<entry_id>`.
   Its fix flow (`repairs.py`) sets the chosen mode; the issue is removed when the mode is not
   Legacy any more, or when the switch is deleted. When the dialog opens, `usage.py` lists the

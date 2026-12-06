@@ -33,7 +33,7 @@ ATTR_REASON = "reason"
 ATTR_PRESS_LOST = "press_lost"
 
 SUPPORTED_BUTTONS = {"A0", "A1", "B0", "B1"}
-# Events of the Legacy button mode (versions before 2026.11), unchanged.
+# Events of the Legacy button mode (versions before 2026.12), unchanged.
 SUPPORTED_EVENT_TYPES = {
     "press", "release", "orphan_release", "release_timeout",
     "long_press", "long_release",
@@ -45,7 +45,7 @@ CONF_BUTTON_MODE = "button_mode"
 MODE_SIMPLE = "simple"
 MODE_SHORT_LONG = "short_long"
 MODE_SHORT_HOLD = "short_hold"
-# Switches added before 2026.11 keep the old events until the user picks a mode.
+# Switches added before 2026.12 keep the old events until the user picks a mode.
 MODE_LEGACY = "legacy"
 BUTTON_MODES = [MODE_SIMPLE, MODE_SHORT_LONG, MODE_SHORT_HOLD]
 

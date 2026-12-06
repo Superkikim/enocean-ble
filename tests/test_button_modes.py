@@ -270,7 +270,7 @@ def test_large_gaps_are_not_counted_as_lost() -> None:
 # --- Entities, options, repair ---------------------------------------------------------
 
 
-def test_button_mode_of_switches_added_before_2026_11_is_legacy() -> None:
+def test_button_mode_of_switches_added_before_2026_12_is_legacy() -> None:
     assert button_mode(SimpleNamespace(options={})) == "legacy"
     assert button_mode(SimpleNamespace(options={CONF_BUTTON_MODE: "short_hold"})) == "short_hold"
     assert button_mode(SimpleNamespace(options={CONF_BUTTON_MODE: "unknown"})) == "legacy"

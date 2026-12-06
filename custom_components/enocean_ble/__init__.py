@@ -149,7 +149,7 @@ async def async_setup_entry(hass: Any, entry: Any) -> bool:
 
 
 def button_mode(entry: Any) -> str:
-    """Return the button mode of a switch; switches added before 2026.11 have none."""
+    """Return the button mode of a switch; switches added before 2026.12 have none."""
     options = getattr(entry, "options", None)
     get = getattr(options, "get", None)
     mode = get(CONF_BUTTON_MODE) if callable(get) else None
@@ -658,7 +658,7 @@ def _emit_legacy_event(
     mac_address: str,
     receiver: str | None = None,
 ) -> None:
-    """Legacy mode: the events of the versions before 2026.11, unchanged."""
+    """Legacy mode: the events of the versions before 2026.12, unchanged."""
     from homeassistant.helpers.event import async_call_later
 
     def fire(event_type: str) -> None:

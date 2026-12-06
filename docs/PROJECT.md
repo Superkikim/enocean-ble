@@ -13,7 +13,7 @@ Provide reliable passive BLE reception of button telegrams and expose them in Ho
 - Discovery-driven onboarding: QR code (scan or text) or manual commissioning (`len=26` telegram).
 - Runtime telegram parsing, MIC validation and sequence counter checks.
 - Button modes, chosen per switch: Simple, Short + long, Short + hold, and Legacy (switches added
-  before 2026.11, with a repair to choose another mode).
+  before 2026.12, with a repair to choose another mode).
 - Event entities for `A0`, `A1`, `B0`, `B1`, plus raw event entities (disabled by default).
 - Diagnostic sensors: signal, last seen, receiver, lost messages (disabled by default).
 - Bus events: `enocean_ble_button_event` (recommended), `enocean_ble_button_action` (legacy).
