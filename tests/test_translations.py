@@ -62,3 +62,39 @@ def test_entity_names_and_placeholders_are_translated(path: Path) -> None:
         name = translations[domain][entity.translation_key]["name"]
         for placeholder in getattr(entity, "translation_placeholders", {}):
             assert "{" + placeholder + "}" in name
+
+
+# --- Links to the examples page ---------------------------------------------------------
+
+_EXAMPLES_URL = "https://github.com/Superkikim/enocean-ble/blob/main/docs/examples.md"
+_DIALOGS = (
+    ("config", "step", "button_mode"),
+    ("options", "step", "init"),
+    ("issues", "legacy_button_mode", "fix_flow", "step", "confirm"),
+    ("issues", "legacy_button_mode", "fix_flow", "step", "confirm_unused"),
+)
+
+
+def _anchors(markdown: str) -> set[str]:
+    """GitHub anchors of the headings: lowercase, no punctuation, spaces become hyphens."""
+    anchors: set[str] = set()
+    for line in markdown.splitlines():
+        if line.startswith("#"):
+            title = line.lstrip("#").strip().lower()
+            anchors.add("".join(c for c in title if c.isalnum() or c in " -").replace(" ", "-"))
+    return anchors
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
+def test_dialogs_link_to_existing_examples(path: Path) -> None:
+    import re
+
+    anchors = _anchors((TRANSLATIONS.parent.parent.parent / "docs" / "examples.md").read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for dialog in _DIALOGS:
+        node = data
+        for key in dialog:
+            node = node[key]
+        links = re.findall(re.escape(_EXAMPLES_URL) + r"#([a-z-]+)", node["description"])
+        assert len(links) == 3, (path.stem, dialog)
+        assert set(links) <= anchors, (path.stem, dialog, set(links) - anchors)
