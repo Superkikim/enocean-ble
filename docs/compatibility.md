@@ -8,7 +8,7 @@
   - **JUNG BLE LS 995 SWM** ([#1](https://github.com/Superkikim/enocean-ble/issues/1))
   - **JUNG BLELS990WW**, added with its QR code ([#4](https://github.com/Superkikim/enocean-ble/pull/4))
   - **Busch-Jaeger 6716 UBT**, added with its QR code (#4)
-  - a **Gira** switch, added with the button sequence (#4)
+  - **[Gira 246103](https://katalog.gira.de/nl-NL/datenblatt/246103)**, added with the button sequence (#4)
 - Not every product labeled "EnOcean" is Bluetooth. This integration needs **BLE at 2.4 GHz**.
   Sub-GHz EnOcean products (868/902 MHz) and Zigbee Green Power (PTM 215Z/216Z) are out of scope.
 - Compatibility is not guaranteed if the NFC/BLE settings of the product were customized.
@@ -64,9 +64,9 @@ offers. Their manufacturers do not publicly name the module.
   (Zigbee Green Power). Same shape, different radio.
 - Several "Friends of Hue" switches (Senic, Gira, Jung, Berker) use PTM 215Z/215ZE (Zigbee Green
   Power), not BLE.
-- Gira, Berker/Hager and Merten/Schneider Electric do not make their own PTM 215B/216B switch
-  inserts. Their 55 mm frames fit EnOcean's own Easyfit switches. Jung does make one: the BLE LS
-  995 SWM.
+- Berker/Hager and Merten/Schneider Electric do not make their own PTM 215B/216B switch
+  inserts. Their 55 mm frames fit EnOcean's own Easyfit switches. Gira (246103) and Jung (BLE LS
+  995 SWM) do have Bluetooth switches that work with this integration.
 - No confirmed PTM 215B/216B product was found from Siemens, Legrand, Eaton or WAGO, nor from
   Japanese, Korean or Taiwanese manufacturers.
 - The market is moving to the PTM 216B (EnOcean's Easyfit revision DD, AIMOTION Switch 55 v3.7,

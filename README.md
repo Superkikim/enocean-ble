@@ -62,8 +62,8 @@ actions:
 ## Which switches work?
 
 Any wall switch built around an EnOcean **PTM 215B** or **PTM 216B** module. Tested on real
-devices: Feller EDIZIOdue BLE, JUNG BLE LS 995 SWM and BLELS990WW, Busch-Jaeger 6716 UBT, and a Gira
-switch. Full list: [Compatibility](docs/compatibility.md).
+devices: Feller EDIZIOdue BLE, JUNG BLE LS 995 SWM and BLELS990WW, Busch-Jaeger 6716 UBT, and Gira
+246103. Full list: [Compatibility](docs/compatibility.md).
 
 ## Already using this integration before 2026.12?
 
